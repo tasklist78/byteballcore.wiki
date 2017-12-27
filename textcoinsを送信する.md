@@ -1,4 +1,4 @@
-Textcoinは、チャットアプリ（Telegram、Whatsapp、WeChatなど）などのメールやその他のテキストベースのメディアを通じて送信される支払いです。 https://medium.com/byteball/sending-cryptocurrency-to-email-5c9bce22b8a9を参照してください。テキストコインは、紙、スクラッチカード、またはPIN用の封筒に印刷し、ペーパーウォレットのように渡すこともできます。
+Textcoinは、チャットアプリ（Telegram、Whatsapp、WeChatなど）などのメールやその他のテキストベースのメディアを通じて送信される支払いです。 https://medium.com/byteball/sending-cryptocurrency-to-email-5c9bce22b8a9 を参照してください。テキストコインは、紙、スクラッチカード、またはPIN用の封筒に印刷し、ペーパーウォレットのように渡すこともできます。
 
 サーバー側（ヘッドレス）のウォレットからテキストコインを送信するのは簡単です。Byteballのアドレスに送信するのと同じ機能を使用しますが、受信者のByteballアドレスではなく、
 
