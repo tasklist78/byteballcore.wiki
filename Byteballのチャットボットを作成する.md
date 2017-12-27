@@ -221,8 +221,8 @@ device.sendMessageToDevice(correspondent.device_address, 'text', paymentRequestT
 # コードサンプル
 
 上記の関数を実装するコードのサンプルを作業する場合は、既存のチャットボットのソースコードを参照してください。
-* [蛇口]（https://github.com/byteball/byteball-faucet）：お支払いの送付
-* [BTC交換]（https://github.com/byteball/btc-exchange）：支払いの送受信
-* [商人]（https://github.com/byteball/byteball-merchant）：秘密鍵の保管なしで支払いを受け取る
-* [内部資産の交換]（https://github.com/byteball/byteball-exchange）：オファー契約
-* [GUIウォレット]（https://github.com/byteball/byteball）：ロボットではありませんが、契約を提供するためのコードがあります
+* [蛇口](https://github.com/byteball/byteball-faucet)：お支払いの送付
+* [BTC交換](https://github.com/byteball/btc-exchange)：支払いの送受信
+* [商人](https://github.com/byteball/byteball-merchant)：秘密鍵の保管なしで支払いを受け取る
+* [内部資産の交換](https://github.com/byteball/byteball-exchange)：オファー契約
+* [GUIウォレット](https://github.com/byteball/byteball)：ロボットではありませんが、契約を提供するためのコードがあります
