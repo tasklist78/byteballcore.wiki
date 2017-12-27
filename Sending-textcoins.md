@@ -1,48 +1,48 @@
-Textcoin is a payment sent though email or other text based media, such as chat apps (Telegram, Whatsapp, WeChat, etc).  See https://medium.com/byteball/sending-cryptocurrency-to-email-5c9bce22b8a9.  Textcoins can also be printed on paper, scratch cards, or PIN envelopes and passed on like paper wallets.
+Textcoinは、チャットアプリ（Telegram、Whatsapp、WeChatなど）などのメールやその他のテキストベースのメディアを通じて送信される支払いです。 https://medium.com/byteball/sending-cryptocurrency-to-email-5c9bce22b8a9を参照してください。テキストコインは、紙、スクラッチカード、またはPIN封筒に印刷し、紙財布のように渡すこともできます。
 
-Sending textcoins from server-side (headless) wallets is easy: you use the same functions you normally use to send to Byteball addresses but instead of the recipient's Byteball address you write:
+サーバー側（ヘッドレス）のウォレットからテキストコインを送信するのは簡単です。Byteballのアドレスに送信するのと同じ機能を使用しますが、受信者のByteballアドレスではなく、
 
-* `textcoin:userEmailAddress` for sending to email, or
-* `textcoin:someUniqueIdentifierOtherThanEmail` for sending via any other text based media
+* `textcoin：userEmailAddress`：電子メールへの送信、または
+* `textcoin：someUniqueIdentifierOtherThanEmail`他のテキストベースのメディア経由で送信する
 
-Examples: `textcoin:pandanation@wwfus.org` or `textcoin:ASDFGHJKL`.
+例： `textcoin：pandanation @ wwfus.org`または` textcoin：ASDFGHJKL`です。
 
-Sample code:
-```
-var headlessWallet = require('headless-byteball');
+サンプルコード：
+`` ``
+var headlessWallet = require（ 'headless-byteball'）;
 
 let opts = {
-	asset: null, 
-	amount: 1000, // bytes
-	to_address: "textcoin:pandanation@wwfus.org",
-	email_subject: "Payment in textcoin"
+asset：null、
+amount：1000、// bytes
+to_address： "textcoin：pandanation@wwfus.org"、
+email_subject： "textcoinでの支払い"
 };
 
-headlessWallet.issueChangeAddressAndSendMultiPayment(opts, (err, unit, assocMnemonics) => {
-	....
-});
-```
-The `opts` object has an optional field `email_subject` which is the subject of the email sent to the user.  To send emails, you need to set the following fields in your [configuration files](https://github.com/byteball/byteballcore#configuring):
-* `from_email`: the address your emails are sent from.  Must be on your domain, otherwise the emails are likely to be non-delivered or labeled as spam
-* `smtpTransport`: type of SMTP transport used to deliver emails: 
-    * `local`: (this is the default) use `/usr/sbin/sendmail`
-    * `direct`: connect directly to the recipient's MX server, this minimizes the number of intermediaries who are able to see and potentially steal the textcoin, but this method is not reliable as there are no retries
-    * `relay`: send through a relay server.  In this case, you need to also set its host name in `smtpRelay`.  If it requires authentication, you need to also set `smtpUser` and `smtpPassword`.
+headlessWallet.issueChangeAddressAndSendMultiPayment（opts、（err、unit、assocMnemonics）=> {
+....
+}）;
+`` ``
+`opts`オブジェクトにはオプションのフィールド` email_subject`があります。このフィールドはユーザに送信される電子メールの件名です。電子メールを送信するには、[設定ファイル]（https://github.com/byteball/byteballcore#configuring）に次のフィールドを設定する必要があります。
+* `from_email`：あなたの電子メールが送信されたアドレス。あなたのドメインに属していなければなりません。さもなければ、電子メールは配信されないか、スパムとして分類されます
+* `smtpTransport`：電子メール配信に使用されるSMTPトランスポートのタイプ：
+    * `local` :(これはデフォルトです）` / usr / sbin / sendmail`を使用します
+    * `direct`：受信者のMXサーバーに直接接続します。これにより、テキストコインを見ることができる仲介者の数が最小限に抑えられますが、再試行がないため信頼できません
+    * `relay`：リレーサーバー経由で送信します。この場合、 `smtpRelay`にホスト名を設定する必要があります。認証が必要な場合は、 `smtpUser`と` smtpPassword`も設定する必要があります。
 
-The callback of `issueChangeAddressAndSendMultiPayment` and all similar functions has an optional 3rd parameter `assocMnemonics` which is an associative array of all generated textcoins (BIP39 mnemonics) indexed by the `address` from the input parameters.
-```
+`issueChangeAddressAndSendMultiPayment`コールバックとそれに類似するすべての関数は、オプションの第3引数` assocMnemonics`を持っています。これは、入力パラメータから `address`によってインデックスされたすべての生成テキストコイン（BIP39ニーモニック）の連想配列です。
+`` ``
 {
-	"textcoin:pandanation@wwfus.org": "barely-album-remove-version-endorse-vocal-weasel-kitten-when-fit-elbow-crop"
+"textcoin：pandanation@wwfus.org"： "裸地アルバム削除版 - 声援 - 声 - 猫 - キツネ - フィット - 肘 - 作物"
 }
-```
-All the keys of the array have a `textcoin:` prefix, like in input parameters.
+`` ``
+配列のすべてのキーは、 `textcoin：`接頭辞を持っています（入力パラメータのように）。
 
-If you are sending though any media other than email, you use `assocMnemonics` to find mnemonics generated for each output address (in the example above, you would find it by the key `textcoin:ASDFGHJKL`) and then deliver them yourself.
+電子メール以外のメディアを送信している場合は、 `assocMnemonics`を使用して各出力アドレスに対して生成されたニーモニックを見つけ出します（上記の例では、` textcoin：ASDFGHJKL`というキーで検索します）。
 
-For example, if you are writing a Telegram bot that rewards users for certain actions, you create a clickable link by prefixing the mnemonic with `https://byteball.org/openapp.html#textcoin?`:
-```
-https://byteball.org/openapp.html#textcoin?barely-album-remove-version-endorse-vocal-weasel-kitten-when-fit-elbow-crop
-```
-and send it in chat.
+たとえば、特定のアクションに対してユーザーに報酬を与えるTelegramボットを作成している場合は、ニーモニックの先頭に `https：//byteball.org/openapp.html#textcoin？ 'を付けてクリック可能なリンクを作成します。
+`` ``
+https：/ / / / / / / / / / / /
+`` ``
+チャットで送信します。
 
-If you are going to print a paper wallet from an ATM, you just print the mnemonic and optionally encode it in a QR code.
+ATMから紙財布を印刷する場合は、ニーモニックを印刷してオプションでQRコードでエンコードします。

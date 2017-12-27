@@ -1,3 +1,3 @@
-[Writing chatbots for Byteball](https://github.com/byteball/byteballcore/wiki/Writing-chatbots-for-Byteball)
+[Byteballのためのチャットボイスの作成]（https://github.com/byteball/byteballcore/wiki/Writing-chatbots-for-Byteball）
 
-[Issuing assets on Byteball](https://github.com/byteball/byteballcore/wiki/Issuing-assets-on-Byteball)
+[Byteballの資産の発行]（https://github.com/byteball/byteballcore/wiki/Issuing-assets-on-Byteball）

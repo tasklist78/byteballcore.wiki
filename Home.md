@@ -1,1 +1,1 @@
-Welcome to the byteballcore wiki!
+byteballcore wikiÇ÷ÇÊÇ§Ç±ÇªÅI

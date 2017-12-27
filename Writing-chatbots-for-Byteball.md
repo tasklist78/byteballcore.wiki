@@ -1,227 +1,228 @@
-Chatbots communicate with users and offer various services.  The services are usually connected with payments.
+チャットボットはユーザーと通信し、さまざまなサービスを提供します。サービスは通常支払いと結びついています。
 
-# Prerequisites
+＃前提条件
 
-To run a chatbot, you need a headless node.  Headless nodes are full nodes by default. A subset of the functionality might work in light nodes too, but keep in mind that it was designed for full nodes only.
+チャットボットを実行するには、ヘッドレスノードが必要です。ヘッドレスノードはデフォルトで完全ノードです。機能のサブセットは軽いノードでも機能するかもしれませんが、フルノード専用に設計されていることに注意してください。
 
-Create a new node.js package for your bot.  You will definitely need modules from `byteballcore` (add it to your project's dependencies) and if you are going to send payments, you will also need `headless-byteball`.  Your `package.json` should list these dependencies:
-```
-"dependencies": {
-	"headless-byteball": "git+https://github.com/byteball/headless-byteball.git",
-	"byteballcore": "^0.2.33",
-	.....
+ボット用の新しいnode.jsパッケージを作成します。あなたは `byteballcore`からモジュールを必要とするでしょう（あなたのプロジェクトの依存関係にそれを加えてください）。支払いを送る場合には、` headless-byteball`も必要です。あなたの `package.json`はこれらの依存関係をリストするべきです：
+`` ``
+"依存関係"：{
+"headless-byteball"： "git + https：//github.com/byteball/headless-byteball.git"、
+"byteballcore"： "0.2.33"、
+.....
 }
-```
-In your module, `require()` wallet.js even if you are not using any of its functions (it handles messages from the hub):
-```
-require('byteballcore/wallet.js');
-```
-## Configuration
+`` ``
+あなたのモジュールを使用していない場合でも、 `require（）` wallet.js（ハブからのメッセージを処理します）：
+`` ``
+require（ 'byteballcore / wallet.js'）;
+`` ``
+##設定
 
-In your conf (conf.js or conf.json) specify your bot name and a pairing secret that will be part of your pairing code:
-```
-exports.deviceName = 'My test bot';
+あなたのconf（conf.jsまたはconf.json）にあなたのボット名とあなたのペアリングコードの一部となるペアリングの秘密を指定してください：
+`` ``
+exports.deviceName = '私のテストのボット';
 exports.permanent_pairing_secret = '0000';
-```
-When you start your node, it will print its full pairing code:
-```
-====== my pairing code: A2WMb6JEIrMhxVk+I0gIIW1vmM3ToKoLkNF8TqUV5UvX@byteball.org/bb#0000
-```
-Publish this pairing code on your website as a link with `byteball:` scheme, users will be able to open a chat with your bot by clicking your link (the link opens in their Byteball app and starts a chat):
-```
-<a href="byteball:A2WMb6JEIrMhxVk+I0gIIW1vmM3ToKoLkNF8TqUV5UvX@byteball.org/bb#0000">Chat with my test bot</a>
-```
+`` ``
+ノードを起動すると、完全なペアリングコードが出力されます。
+`` ``
+======私のペアリングコード：A2WMb6JEIrMhxVk+I0gIIW1vmM3ToKoLkNF8TqUV5UvX@byteball.org/bb#0000
+`` ``
+あなたのウェブサイトにこのペアリングコードを `byteball：`スキームとのリンクとして公開すると、ユーザーはあなたのリンクをクリックしてボットとチャットを開くことができます（リンクはByteballアプリで開き、チャットを開始します）。
+`` ``
+<a href="byteball:A2WMb6JEIrMhxVk+I0gIIW1vmM3ToKoLkNF8TqUV5UvX@byteball.org/bb#0000">テストボットとチャット</a>
+`` ``
 
-## Database
+##データベース
 
-If you need to inspect the DAG (most likely, you need) and see the details of any transaction, require the `db` module
-```
-var db = require('byteballcore/db.js');
-```
-and run any SQL queries on your copy of the Byteball database.  You can also add your custom tables.  Obviously, you don't want to modify any data outside your custom tables.
+DAGを検査する必要がある場合（ほとんどの場合、必要です）、トランザクションの詳細を参照するには、 `db`モジュールが必要です
+`` ``
+var db = require（ 'byteballcore / db.js'）;
+`` ``
+あなたのByteballデータベースのコピーでSQLクエリを実行します。カスタムテーブルを追加することもできます。明らかに、カスタムテーブルの外部のデータは変更したくないということです。
 
-# Receiving chat messages
+＃チャットメッセージを受信する
 
-To receive chat messages, subscribe to 'text' events on event bus:
-```
-var eventBus = require('byteballcore/event_bus.js');
-eventBus.on('text', function(from_address, text){
-    // your code here
-});
-```
-`from_address` is user's device address (not to be confused with payment addresses), `text` is his message.
+チャットメッセージを受信するには、イベントバスで「テキスト」イベントを購読します。
+`` ``
+var eventBus = require（ 'byteballcore / event_bus.js'）;
+eventBus.on（ 'text'、function（from_address、text）{
+    //ここにあなたのコード
+}）;
+`` ``
+`from_address`はユーザーのデバイスアドレスです（支払いアドレスと混同しないでください）。` text`は彼のメッセージです。
 
-# Sending chat messages
-```
-var device = require('byteballcore/device.js');
-device.sendMessageToDevice(user_device_address, 'text', 'Text message from bot to user');
-```
+＃チャットメッセージを送信する
+`` ``
+varデバイス= require（ 'byteballcore / device.js'）;
+device.sendMessageToDevice（user_device_address、 'text'、 'ボットからユーザーへのテキストメッセージ'）;
+`` ``
 
-# Receiving pairing notifications
-When a user pairs his device with your bot (e.g. by clicking the link to your bot), you receive a pairing notification and can welcome the user:
-```
-eventBus.on('paired', function(from_address){
-	var device = require('byteballcore/device.js');
-	device.sendMessageToDevice(from_address, 'text', getMyWelcomeText());
-});
-```
+＃ペアリング通知を受信する
+ユーザーがボットとデバイスをペア設定すると（ボットのリンクをクリックするなど）、ペアリング通知が届き、ユーザーを歓迎することができます：
+`` ``
+eventBus.on（ 'paired'、function（from_address）{
+varデバイス= require（ 'byteballcore / device.js'）;
+device.sendMessageToDevice（from_address、 'text'、getMyWelcomeText（））;
+}）;
+`` ``
 
-# Commands
-To give access to predefined commands, format your responses this way:
-```
-click this link: [Command name](command:command code)
-```
-The user will see the text in square brackets "Command name", it will be highlighted as a link, and when the user clicks it, his app will send `command code` text to your bot.
+＃コマンド
+定義済みのコマンドにアクセスするには、以下のようにレスポンスをフォーマットします。
+`` ``
+このリンクをクリックしてください：[コマンド名]（コマンド：コマンドコード）
+`` ``
+ユーザは角括弧で囲まれた "コマンド名"のテキストを見ることができ、リンクとして強調表示され、ユーザがクリックすると、アプリケーションはあなたのボットに `コマンドコード`のテキストを送ります。
 
-# Requesting payments
-When you include a valid Byteball address anywhere in the text of your response to the user, the address will be automatically highlighted in the user's chat window, and after clicking it the user will be able to pay arbitrary amount of arbitrary asset to this address.
+＃支払いのリクエスト
+有効なByteballアドレスをユーザーの応答テキストのどこにでも含めると、そのアドレスはユーザーのチャットウィンドウで自動的に強調表示され、クリックするとユーザーは任意の量の任意の資産をこのアドレスに支払うことができます。
 
-When you want to request a specific amount of a specific asset, format your payment request this way:
-```
-Any text before [payment description, will be ignored](byteball:YOURBYTEBALLADDRESS?amount=123000&asset=base) any text after
-```
-Amount is in the smallest units, such as bytes.  If you omit `&asset=...` part, base asset (bytes) is assumed.  If you want to request payment in another asset, indicate its identifier such as `oj8yEksX9Ubq7lLc+p6F2uyHUuynugeVq4+ikT67X6E=` for blackbytes (don't forget to url-encode it).
+特定の金額の特定の資産をリクエストする場合は、この方法で支払請求を書式設定します。
+`` ``
+[支払いの説明の前にあるテキストは無視されます]（バイトボール：YOURBYTEBALLADDRESS？amount = 123000＆asset = base）
+`` ``
+金額はバイトなどの最小単位です。 `＆asset = ...`部分を省略すると、基本アセット（バイト）が仮定されます。別の資産で支払いを請求したい場合は、黒いバイトの場合は、その識別子を「oj8yEksX9Ubq7lLc + p6F2uyHUuynugeVq4 + ikT67X6E =」（それを忘れずにURLエンコードしてください）と指定してください。
 
-You will likely want to generate a unique payment address per user, per transaction.  This code sample might help:
-```
-var walletDefinedByKeys = require('byteballcore/wallet_defined_by_keys.js');
-walletDefinedByKeys.issueNextAddress(wallet, 0, function(objAddress){
-	var byteball_address = objAddress.address;
-	// work with this address, then send it over to the user
-	device.sendMessageToDevice(user_device_address, 'text', "Please pay to "+byteball_address);
-});
-```
-# Waiting for payments
-If you include a headless wallet
-```
-var headlessWallet = require('headless-byteball');
-```
-you can get notified when any of your addresses receives a payment
-```
-eventBus.on('new_my_transactions', function(arrUnits){
-	// react to receipt of payment(s)
-});
-```
-`arrUnits` is an array of units (more accurately, unit hashes) that contained any transaction involving your addresses.  The event `new_my_transactions` is triggered for outgoing transactions too, you should check if the new transaction credits one of the addresses you are expecting payments to.
+トランザクションごとに、ユーザーごとに一意の支払い先住所を生成することをお勧めします。このコード例は、
+`` ``
+var walletDefinedByKeys = require（ 'byteballcore / wallet_defined_by_keys.js'）;
+walletDefinedByKeys.issueNextAddress（ウォレット、0、関数（objAddress）{
+var byteball_address = objAddress.address;
+//このアドレスで作業し、それをユーザに送信する
+device.sendMessageToDevice（user_device_address、 'text'、 "+ byteball_addressに支払う"）;
+}）;
+`` ``
+＃支払いを待っています
+ヘッドレスウォレットを含めると
+`` ``
+var headlessWallet = require（ 'headless-byteball'）;
+`` ``
+あなたの住所のいずれかが支払いを受け取ったときに通知を受けることができます
+`` ``
+eventBus.on（ 'new_my_transactions'、function（arrUnits）{
+//支払いの領収書に反応する
+}）;
+`` ``
 
-# Waiting for finality of payments
-To get notified when any of your transactions become stable (confirmed), subscribe to `my_transactions_became_stable` event:
-```
-eventBus.on('my_transactions_became_stable', function(arrUnits){
-	// react to payment(s) becoming stable
-});
-```
-`arrUnits` is again the array of units that just became stable and they contained at least one transaction involving your addresses.
+`arrUnits`はあなたのアドレスを含むトランザクションを含むユニットの配列です（より正確には、ユニットハッシュ）。 `new_my_transactions`イベントが発信トランザクションに対してもトリガされますので、新しいトランザクションが支払いを期待しているアドレスの1つをクレジットするかどうかを確認する必要があります。
 
-Alternatively, you can subscribe to event `mci_became_stable` which is emitted each time a new main chain index (MCI) becomes stable:
-```
-eventBus.on('mci_became_stable', function(mci){
-	// check if there are any units you are interested in 
-	// that had this MCI and react to their becoming stable
-});
-```
+＃支払いの完了を待っています
+あなたのトランザクションが安定したときに通知されるようにするには、 `my_transactions_became_stable`イベントを購読してください：
+`` ``
+eventBus.on（ 'my_transactions_became_stable'、function（arrUnits）{
+//決済に反応して安定する
+}）;
+`` ``
+`arrUnits`はやはり安定したユニットの配列で、あなたのアドレスを含む少なくとも1つのトランザクションを含んでいます。
 
-# Sending payments
+あるいは、新しいメインチェーンインデックス（MCI）が安定するたびに発行されるイベント `mci_became_stable`を購読することができます：
+`` ``
+eventBus.on（ 'mci_became_stable'、function（mci）{
+//興味のあるユニットがあるかどうかをチェックする
+//このMCIを持っていて、安定して反応する
+}）;
+`` ``
 
-To send payments, you need to include a headless wallet
-```
-var headlessWallet = require('headless-byteball');
-```
-and use this function:
-```
-headlessWallet.issueChangeAddressAndSendPayment(asset, amount, user_byteball_address, user_device_address, function(err, unit){
-	if (err){
-		// something went wrong, maybe put this payment on a retry queue
-		return;
-	}
-	// handle successful payment
-});
-```
-`asset` is the asset you are paying in (`null` for bytes), `amount` is payment amount in the smallest units.  If the payment was successful, you get its `unit` in the callback and can save it or watch further events on this unit.
+＃支払いを送る
 
-# Offering smart contracts
+お支払いを送信するには、ヘッドレスウォレットを含める必要があります
+`` ``
+var headlessWallet = require（ 'headless-byteball'）;
+`` ``
+この関数を使用します。
+`` ``
+headlessWallet.issueChangeAddressAndSendPayment（asset、amount、user_byteball_address、user_device_address、function（err、unit）{
+if（err）{
+//何かが間違っていた、おそらくこの支払いを再試行キューに入れる
+戻る;
+}
+//成功した支払いを処理する
+}）;
+`` ``
+`asset`はあなたが支払っている資産（バイトの場合は` null`）、 `amount`は最小単位の支払い額です。支払いが成功した場合は、コールバックにそのユニットを取得し、それを保存したり、このユニットにさらなるイベントを見ることができます。
 
-When you want to create a new smart contract with a user, your sequence is usually as follows:
-* you ask the user to send his payment address (it will be included in the contract)
-* you define a new contract using the user's address and your address as parties of the contract
-* you pay your share to the contract
-* at the same time, you send a specially formatted payment request (different from the payment request above) to the user to request his share.  You start waiting for the user's payment
-* the user views the contract definition in his wallet and agrees to pay
-* you receive the payment notification and wait for it to get confirmed
-* after the payment is confirmed, the contract is fully funded
+＃スマート契約を提供する
 
-Most steps are already familiar, we'll discuss creating and offering contracts below.  These two steps are similar to what happens in the GUI wallet when a user designs a new contract.  For further details see https://github.com/byteball/byteball/blob/master/src/js/controllers/correspondentDevice.js#L289.
+ユーザーと新しいスマートコントラクトを作成する場合、通常は次のようになります。
+*あなたは彼の支払いアドレスを送信するようにユーザーに依頼します（これは契約に含まれます）
+*あなたは契約の当事者としてユーザーの住所とあなたの住所を使用して新しい契約を定義します
+*あなたは契約にあなたのシェアを支払う
+*同時に、特別なフォーマットの支払い要求（上記の支払い要求とは異なる）をユーザーに送信して、そのシェアを要求します。あなたはユーザーの支払いを待つ
+*ユーザがウォレット内の契約定義を見て、支払いに同意する
+*あなたは支払い通知を受け取り、それが確認されるのを待ちます
+*支払いが確認された後、契約は完全に資金提供されます
 
-## Creating contract definition
-Create a javascript object that defines the contract:
-```
-var arrDefinition = ['or', [
-	['and', [
-		['address', USERADDRESS],
-		conditions when user can unlock the contract
-	]],
-	['and', [
-		['address', MYADDRESS],
-		conditions when I can unlock the contract
-	]]
+ほとんどのステップは既によく知られていますが、以下では契約の作成と提供について説明します。これらの2つのステップは、ユーザーが新しい契約を設計するときにGUIウォレットで行われる処理に似ています。詳細については、https://github.com/byteball/byteball/blob/master/src/js/controllers/correspondentDevice.js#L289を参照してください。
+
+##契約定義を登録する
+コントラクトを定義するjavascriptオブジェクトを作成します。
+`` ``
+var arrDefinition = ['or'、[
+['と'、[
+['address'、USERADDRESS]、
+ユーザーが契約を解除できる条件
+]]、
+['と'、[
+['address'、MYADDRESS]、
+契約解除の条件
+]]
 ]];
-```
-Create another object that describes the positions of your and user addresses in the above definition:
-```
-var device = require('byteballcore/device.js');
+`` ``
+上記の定義であなたのアドレスとユーザーアドレスの位置を記述する別のオブジェクトを作成します：
+`` ``
+varデバイス= require（ 'byteballcore / device.js'）;
 var assocSignersByPath = {
-	'r.0.0': {
-		address: user_address,
-		member_signing_path: 'r', // unused, should be always 'r'
-		device_address: user_device_address
-	},
-	'r.1.0': {
-		address: my_address,
-		member_signing_path: 'r', // unused, should be always 'r'
-		device_address: device.getMyDeviceAddress()
-	}
+'r.0.0'：{
+アドレス：user_address、
+member_signing_path： 'r'、//未使用、常に 'r'
+device_address：user_device_address
+}、
+'r.1.0'：{
+アドレス：my_address、
+member_signing_path： 'r'、//未使用、常に 'r'
+device_address：device.getMyDeviceAddress（）
+}
 };
-```
-The keys of this object are `r` (from "root") followed by indexes into arrays in the definition's `or` and `and` conditions.  Since the conditions can be nested, there can be many indexes, they are separated by dot.
+`` ``
+このオブジェクトのキーは、 `r`（" root "から）、続いて定義の`または `と`と `の条件で配列へのインデックスが続きます。条件はネストすることができるので、多くのインデックスが存在する可能性があります。ドットで区切られています。
 
-Then you create the smart contract address:
-```
-var walletDefinedByAddresses = require('byteballcore/wallet_defined_by_addresses.js');
-walletDefinedByAddresses.createNewSharedAddress(arrDefinition, assocSignersByPath, {
-	ifError: function(err){
-		// handle error
-	},
-	ifOk: function(shared_address){
-		// new shared address created
-	}
-});
-```
-If the address was successfully created, it was also already automatically sent to the user, so the user's wallet will know it.
+次に、スマート契約アドレスを作成します。
+`` ``
+var walletDefinedByAddresses = require（ 'byteballcore / wallet_defined_by_addresses.js'）;
+walletDefinedByAddresses.createNewSharedAddress（arrDefinition、assocSignersByPath、{
+ifError：function（err）{
+//エラーを処理する
+}、
+ifOk：function（shared_address）{
+//作成された新しい共有アドレス
+}
+}）;
+`` ``
+アドレスが正常に作成された場合、アドレスはすでに自動的にユーザーに送信されているため、ユーザーのウォレットはそれを認識します。
 
-## Sending a request for contract payment
+##契約支払いの依頼を送る
 
-To request the user to pay his share to the contract, create the belo javascript object `objPaymentRequest` which contains both the payment request and the definition of the contract, encode the object in base64, and send it over to the user:
+ユーザーが契約に自分のシェアを支払うように要求するには、支払要求と契約の定義の両方を含むbelo javascriptオブジェクト `objPaymentRequest`を作成し、オブジェクトをbase64でエンコードしてユーザーに送ります：
 ```
-var arrPayments = [{address: shared_address, amount: peer_amount, asset: peerAsset}];
+var arrPayments = [{address：shared_address、amount：peer_amount、asset：peerAsset}];
 var assocDefinitions = {};
-assocDefinitions[shared_address] = {
-	definition: arrDefinition,
-	signers: assocSignersByPath
+assocDefinitions [shared_address] = {
+定義：arrDefinition、
+署名者：assocSignersByPath
 };
-var objPaymentRequest = {payments: arrPayments, definitions: assocDefinitions};
-var paymentJson = JSON.stringify(objPaymentRequest);
-var paymentJsonBase64 = Buffer(paymentJson).toString('base64');
-var paymentRequestCode = 'payment:'+paymentJsonBase64;
-var paymentRequestText = '[your share of payment to the contract]('+paymentRequestCode+')';
-device.sendMessageToDevice(correspondent.device_address, 'text', paymentRequestText);
-```
-The user's wallet will parse this message, display the definition of the contract in a user readable form, and offer the user to pay the requested amount.  Your payment-waiting code will be called when the payment is seen on the DAG.
+var objPaymentRequest = {支払い：arrPayments、定義：assocDefinitions};
+var paymentJson = JSON.stringify（objPaymentRequest）;
+var paymentJsonBase64 =バッファ（paymentJson）.toString（ 'base64'）;
+var paymentRequestCode = '支払い：' + paymentJsonBase64;
+var paymentRequestText = '[契約へのあなたの支払い分]（' + paymentRequestCode + '）';
+device.sendMessageToDevice（correspondent.device_address、 'text'、paymentRequestText）;
+`` ``
+ユーザーのウォレットはこのメッセージを解析し、ユーザー定義可能な形式で契約の定義を表示し、ユーザーに要求された金額の支払いを提供します。支払いがDAGに表示されると、支払い待ちのコードが呼び出されます。
 
-# Code samples
+＃コードサンプル
 
-For working samples of code that implements the above functions, see the source code of existing chatbots:
-* [Faucet](https://github.com/byteball/byteball-faucet): sending payments
-* [BTC exchange](https://github.com/byteball/btc-exchange): sending and receiving payments
-* [Merchant](https://github.com/byteball/byteball-merchant): receiving payments without storage of private keys
-* [Internal asset exchange](https://github.com/byteball/byteball-exchange): offering contracts
-* [GUI wallet](https://github.com/byteball/byteball): not a bot, but you'll find code for offering contracts
+上記の関数を実装するコードのサンプルを作業する場合は、既存のチャットボットのソースコードを参照してください。
+* [蛇口]（https://github.com/byteball/byteball-faucet）：お支払いの送付
+* [BTC交換]（https://github.com/byteball/btc-exchange）：支払いの送受信
+* [商人]（https://github.com/byteball/byteball-merchant）：秘密鍵の保管なしで支払いを受け取る
+* [内部資産の交換]（https://github.com/byteball/byteball-exchange）：オファー契約
+* [GUIウォレット]（https://github.com/byteball/byteball）：ロボットではありませんが、契約を提供するためのコードがあります
