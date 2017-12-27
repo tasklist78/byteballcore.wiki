@@ -1,3 +1,3 @@
-[Byteball‚Ì‚½‚ß‚Ìƒ`ƒƒƒbƒgƒ{ƒbƒg‚Ìì¬]ihttps://github.com/byteball/byteballcore/wiki/Writing-chatbots-for-Byteballj
+[Byteballã®ãŸã‚ã®ãƒãƒ£ãƒƒãƒˆãƒœãƒƒãƒˆã®ä½œæˆ]ï¼ˆhttps://github.com/byteball/byteballcore/wiki/Writing-chatbots-for-Byteballï¼‰
 
-[Byteball‚ÌƒAƒZƒbƒg‚Ì”­s]ihttps://github.com/byteball/byteballcore/wiki/Issuing-assets-on-Byteballj
+[Byteballã®ã‚¢ã‚»ãƒƒãƒˆã®ç™ºè¡Œ]ï¼ˆhttps://github.com/tasklist78/byteballcore/wiki/Byteball%E3%81%A7%E3%82%A2%E3%82%BB%E3%83%83%E3%83%88%E3%82%92%E7%99%BA%E8%A1%8C%E3%81%99%E3%82%8Bï¼‰
