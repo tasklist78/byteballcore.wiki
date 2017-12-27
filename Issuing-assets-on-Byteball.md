@@ -2,7 +2,7 @@ Byteball‚Åƒ†[ƒU[’è‹`‚ÌƒAƒZƒbƒg‚ğŠJn‚·‚é‚É‚ÍA2‚Â‚Ìè‡‚ğŠ®—¹‚·‚é•K—v‚ª‚ ‚è‚Ü‚
 *‚ ‚È‚½‚ÌƒAƒZƒbƒg‚ğ’è‹`‚µ‚Ü‚·BƒAƒZƒbƒg’è‹`‚ÍAByteball DAG‚É‘—M‚·‚é“Áê‚Èƒ^ƒCƒv‚ÌƒƒbƒZ[ƒW‚Å‚·ix•¥‚¢‚Æ‚ÍˆÙ‚È‚è‚Ü‚·j
 *Å‰‚Ìg—pƒgƒ‰ƒ“ƒUƒNƒVƒ‡ƒ“‚ğ‘—M‚µ‚ÄƒAƒZƒbƒg‚ğ”­s‚µ‚Ü‚·B
 
-”V‚µ‚¢ƒAƒZƒbƒg‚Ì’è‹`
+#V‚µ‚¢ƒAƒZƒbƒg‚Ì’è‹`
 
 ƒAƒZƒbƒg’è‹`æˆø‚ÌƒTƒ“ƒvƒ‹‚Íhttps://github.com/byteball/headless-byteball/blob/master/play/create_asset.js‚Å‚²——‚­‚¾‚³‚¢B
 
@@ -107,11 +107,11 @@ var asset = {
 ```
 ã‹L‚ÌğŒ‚Å‚ÍA”­sÒ‚ªMO7ZZIU5VXHRZGGHVSZWLWL64IEND5K2ƒAƒhƒŒƒX‚É“¯—Ê‚ÌƒoƒCƒg”‚ğ‘—M‚·‚éê‡‚ÉAV‚½‚É’è‹`‚³‚ê‚½ƒAƒZƒbƒg‚ğ”­s‚·‚é‚±‚Æ‚ª‚Å‚«A“¯‚ÉA“¯‚¶ƒAƒhƒŒƒX‚É“¯‚¶—Ê‚ÌƒoƒCƒg‚ª“]‘—‚³‚ê‚½ê‡‚ÉV‚µ‚­’è‹`‚³‚ê‚½ƒAƒZƒbƒg‚ğ“]‘—‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
 
-”ƒAƒZƒbƒgID
+#ƒAƒZƒbƒgID
 
 ƒAƒZƒbƒg‚ª’è‹`‚³‚ê‚é‚ÆA‚»‚ê‚ª’è‹`‚³‚ê‚½ƒ†ƒjƒbƒg‚ÌƒnƒbƒVƒ…‚ªƒAƒZƒbƒg‚ÌˆêˆÓ‚ÌID‚É‚È‚è‚Ü‚·BƒAƒZƒbƒg‚ÍA«—ˆ‚Ìx•¥‚¢‚Æ’è‹`iƒXƒ}[ƒgƒRƒ“ƒgƒ‰ƒNƒgj‚Å‚±‚ÌID‚É‚æ‚Á‚ÄQÆ‚³‚ê‚Ü‚·B—˜•Ö«‚Ì‚½‚ß‚É“Æ—§‚µ‚½ƒŒƒWƒXƒgƒŠ‚ª‘¶İ‚·‚é‚±‚Æ‚ª‚ ‚è‚Ü‚·‚ªAƒvƒƒgƒRƒ‹‚É‚ÍƒAƒZƒbƒg‚Ìƒ†[ƒU[Š„‚è“–‚Ä‰Â”\‚È–¼‘O‚Í‚ ‚è‚Ü‚¹‚ñB
 
-”V‚µ‚¢ƒAƒZƒbƒg‚Ì”­s
+#V‚µ‚¢ƒAƒZƒbƒg‚Ì”­s
 
 V‚µ‚¢ƒAƒZƒbƒg‚ÍA’è‹`‚ªŠm’è‚µ‚½Œã‚É”­s‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B”­s‚·‚é‚É‚ÍA”­s‚ª‹–‰Â‚³‚ê‚Ä‚¢‚éƒAƒhƒŒƒXi’Êí‚Í `issued_by_definer_onlyFtrue`A‚±‚Ìê‡‚Í’è‹`ÒƒAƒhƒŒƒXj‚©‚çƒAƒZƒbƒg‚ğg—p‚·‚é‚¾‚¯‚ÅA‚»‚ê‚ª©“®“I‚É”­s‚³‚ê‚Ü‚·B
 
@@ -120,6 +120,6 @@ var asset = {
 `byteballcore / indivisible_asset.js`‚©‚ç‚Ì` composeAndSaveIndivisibleAssetPaymentJoint`
 —á‚É‚Â‚¢‚Ä‚ÍAhttps://github.com/byteball/headless-byteball/blob/master/play/create_divisible_asset_payment.js‚Æhttps://github.com/byteball/headless-byteball/blob/master/play/create_indivisible_asset_payment.js‚ğQÆ‚µ‚Ä‚­‚¾‚³‚¢B B
 
-” ƒzƒƒCƒgƒy[ƒp[
+# ƒzƒƒCƒgƒy[ƒp[
 
 Ú×‚É‚Â‚¢‚Ä‚ÍA[ƒzƒƒCƒgƒy[ƒp[]ihttps://byteball.org/Byteball.pdfj‚Ì‘æ24Í‚ğQÆ‚µ‚Ä‚­‚¾‚³‚¢B

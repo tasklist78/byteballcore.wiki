@@ -1,6 +1,6 @@
 チャットボットはユーザーと通信し、さまざまなサービスを提供します。サービスは通常支払いと結びついています。
 
-＃前提条件
+#前提条件
 
 チャットボットを実行するには、ヘッドレスノードが必要です。ヘッドレスノードはデフォルトで完全ノードです。機能のサブセットは軽いノードでも機能するかもしれませんが、フルノード専用に設計されていることに注意してください。
 
@@ -40,7 +40,7 @@ var db = require('byteballcore/db.js');
 ```
 あなたのByteballデータベースのコピーでSQLクエリを実行します。カスタムテーブルを追加することもできます。当然、カスタムテーブル外のデータは変更したくないでしょう
 
-＃チャットメッセージを受信する
+#チャットメッセージを受信する
 
 チャットメッセージを受信するには、イベントバスで「テキスト」イベントを購読します。
 ```
@@ -51,13 +51,13 @@ eventBus.on('text', function(from_address, text){
 ```
 `from_address`はユーザーのデバイスアドレスです（支払いアドレスと混同しないでください）。` text`は彼のメッセージです。
 
-＃チャットメッセージを送信する
+#チャットメッセージを送信する
 ```
 var device = require('byteballcore/device.js');
 device.sendMessageToDevice(user_device_address, 'text', 'Text message from bot to user');
 ```
 
-＃ペアリング通知を受信する
+#ペアリング通知を受信する
 ユーザーがボットとデバイスをペア設定すると（ボットのリンクをクリックするなど）、ペアリング通知が届き、ユーザーを歓迎することができます：
 ```
 eventBus.on('paired', function(from_address){
@@ -66,14 +66,14 @@ eventBus.on('paired', function(from_address){
 });
 ```
 
-＃コマンド
+#コマンド
 定義済みのコマンドにアクセスするには、以下のようにレスポンスをフォーマットします。
 ```
 click this link: [Command name](command:command code)
 ```
 ユーザは角括弧で囲まれた "コマンド名"のテキストを見ることができ、リンクとして強調表示され、ユーザがクリックすると、アプリケーションはあなたのボットに `コマンドコード`のテキストを送ります。
 
-＃支払いのリクエスト
+#支払いのリクエスト
 有効なByteballアドレスをユーザーの応答テキストの含めると、どこでも、そのアドレスはユーザーのチャットウィンドウで自動的に強調表示され、クリックするとユーザーは任意の量の任意のアセットをこのアドレスに支払うことができます。
 
 特定の金額の特定のアセットをリクエストする場合は、この方法で支払請求を書式設定します。
@@ -91,7 +91,7 @@ walletDefinedByKeys.issueNextAddress(wallet, 0, function(objAddress){
 	device.sendMessageToDevice(user_device_address, 'text', "Please pay to "+byteball_address);
 });
 ```
-＃支払いを待っています
+#支払いを待っています
 ヘッドレスウォレットを含めると
 ```
 var headlessWallet = require('headless-byteball');
@@ -105,7 +105,7 @@ eventBus.on('new_my_transactions', function(arrUnits){
 
 `arrUnits`はあなたのアドレスのトランザクションを含むユニットの配列です（より正確には、ユニットハッシュ）。 `new_my_transactions`イベントは送信トランザクションに対してもトリガされますので、新しいトランザクションが、支払いを期待しているアドレスの1つへ入金するかどうかを確認する必要があります。
 
-＃支払いの完了を待っています
+#支払いの完了を待っています
 あなたのトランザクションが安定したときに通知されるようにするには、 `my_transactions_became_stable`イベントを登録してください：
 ```
 eventBus.on('my_transactions_became_stable', function(arrUnits){
@@ -122,7 +122,7 @@ eventBus.on('mci_became_stable', function(mci){
 });
 ```
 
-＃支払いを送る
+#支払いを送る
 
 お支払いを送信するには、ヘッドレスウォレットを含める必要があります
 ```
@@ -140,7 +140,7 @@ headlessWallet.issueChangeAddressAndSendPayment(asset, amount, user_byteball_add
 ```
 `asset`はあなたが支払っているアセット（bytesの場合は` null`）、 `amount`は最小単位の支払い額です。支払いが成功した場合は、コールバックにそのユニットを取得し、それを保存したり、このユニットにさらなるイベントを見ることができます。
 
-＃スマートコントラクトを提供する
+#スマートコントラクトを提供する
 
 ユーザーと新しいスマートコントラクトを作成する場合、通常は次のようになります。
 *支払いアドレスを送信するようにユーザーに依頼します（これはスマートコントラクトに含まれます）
@@ -218,7 +218,7 @@ device.sendMessageToDevice(correspondent.device_address, 'text', paymentRequestT
 ```
 ユーザーのウォレットはこのメッセージを解析し、ユーザー定義可能な形式でスマートコントラクトの定義を表示し、ユーザーに要求された金額の支払いを提供します。支払いがDAGに表示されると、支払い待ちのコードが呼び出されます。
 
-＃コードサンプル
+#コードサンプル
 
 上記の関数を実装するコードのサンプルを作業する場合は、既存のチャットボットのソースコードを参照してください。
 * [蛇口]（https://github.com/byteball/byteball-faucet）：お支払いの送付
