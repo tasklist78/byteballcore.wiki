@@ -118,7 +118,8 @@ var asset = {
 `wallet.sendMultiPayment()`、 `headlessWallet.issueChangeAddressAndSendPayment()`などの関数は、転送のみを行うことができ、新しいコインを発行できるアドレスを知らないので、使用できません。代わりに、より低いレベルの関数を使用する必要があります：
 * `composeAndSaveDivisibleAssetPaymentJoint`を` byteballcore / divisible_asset.js`から削除しました。
 `byteballcore / indivisible_asset.js`からの` composeAndSaveIndivisibleAssetPaymentJoint`
-例については、https://github.com/byteball/headless-byteball/blob/master/play/create_divisible_asset_payment.jsとhttps://github.com/byteball/headless-byteball/blob/master/play/create_indivisible_asset_payment.jsを参照してください。 。
+例については、https://github.com/byteball/headless-byteball/blob/master/play/create_divisible_asset_payment.js  と 
+ https://github.com/byteball/headless-byteball/blob/master/play/create_indivisible_asset_payment.js  を参照してください。 。
 
 # ホワイトペーパー
 
