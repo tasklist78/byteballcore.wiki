@@ -123,4 +123,4 @@ var asset = {
 
 # ホワイトペーパー
 
-詳細については、[ホワイトペーパー]（https://byteball.org/Byteball.pdf）の第24章を参照してください。
+詳細については、[ホワイトペーパー]（ https://byteball.org/Byteball.pdf ）の第24章を参照してください。
