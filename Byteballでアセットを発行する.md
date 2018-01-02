@@ -4,7 +4,7 @@ Byteballでユーザー定義のアセットを開始するには、2つの手�
 
 # 新しいアセットの定義
 
-アセット定義取引のサンプルはhttps://github.com/byteball/headless-byteball/blob/master/play/create_asset.jsでご覧ください。
+アセット定義取引のサンプルはhttps://github.com/byteball/headless-byteball/blob/master/play/create_asset.js でご覧ください。
 
 新しいアセットを定義するには、ヘッドレスウォレットが必要です。あなたの依存関係：
 ```
