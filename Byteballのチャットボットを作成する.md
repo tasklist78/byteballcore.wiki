@@ -25,7 +25,7 @@ exports.permanent_pairing_secret = '0000';
 ```
 ノードを起動すると、完全なペアリングコードが出力されます。
 ```
-======私のペアリングコード：A2WMb6JEIrMhxVk+I0gIIW1vmM3ToKoLkNF8TqUV5UvX@byteball.org/bb#0000
+====== my pairing code: A2WMb6JEIrMhxVk+I0gIIW1vmM3ToKoLkNF8TqUV5UvX@byteball.org/bb#0000
 ```
 あなたのウェブサイトにこのペアリングコードを `byteball:` スキームとのリンクとして公開すると、ユーザーはあなたのリンクをクリックしてボットとチャットを開くことができます（リンクはByteballアプリで開き、チャットを開始します）。
 ```
